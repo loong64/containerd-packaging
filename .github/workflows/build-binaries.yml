@@ -32,10 +32,10 @@ jobs:
           sed -i "s@ARG CONTAINERD_VERSION=.*@ARG CONTAINERD_VERSION=${BINARIES_VERSION}@g" binaries/Dockerfile
           echo "CONTAINERD_VERSION=${BINARIES_VERSION}" >> $GITHUB_ENV
           echo "CONTAINERD_VERSION=${BINARIES_VERSION}" >> $GITHUB_OUTPUT
-          echo "GO_VERSION=${GO_VERSION}" >> $GITHUB_OUTPUT
+          echo "GO_VERSION=${GO_VERSION%.*}" >> $GITHUB_OUTPUT
           echo ""
           echo "========== Build Args =========="
-          echo "GO_VERSION=${GO_VERSION}"
+          echo "GO_VERSION=${GO_VERSION%.*}"
           echo "PACKAGE_VERSION=${PACKAGE_VERSION}"
           echo "BINARIES_VERSION=${BINARIES_VERSION}"
 
